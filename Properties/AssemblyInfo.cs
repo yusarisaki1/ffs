@@ -4,13 +4,13 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("FFS25")]
+[assembly: AssemblyTitle("Flexible Flowshop Scheduling Simulation Software")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("FFS25")]
-[assembly: AssemblyCopyright("Copyright ©  2025")]
-[assembly: AssemblyTrademark("")]
+[assembly: AssemblyCompany("ITB")]
+[assembly: AssemblyProduct("Flexible Flowshop Scheduling Simulation Software")]
+[assembly: AssemblyCopyright("Copyright © Rinto Yusriski, Mohammad Mi’Radj Isnaini, Suprayogi, Sri Raharno, Kim Hua Tan, Abdul Hakim Halim 2025")]
+[assembly: AssemblyTrademark("ITB")]
 [assembly: AssemblyCulture("")]
 // Setting ComVisible to false makes the types in this assembly not visible 
 // to COM components.  If you need to access a type in this assembly from 

@@ -22,5 +22,161 @@ namespace FFS.Properties {
                 return defaultInstance;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string PrintVectorOpen {
+            get {
+                return ((string)(this["PrintVectorOpen"]));
+            }
+            set {
+                this["PrintVectorOpen"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string PrintVectorClose {
+            get {
+                return ((string)(this["PrintVectorClose"]));
+            }
+            set {
+                this["PrintVectorClose"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute(", ")]
+        public string PrintVectorSplits {
+            get {
+                return ((string)(this["PrintVectorSplits"]));
+            }
+            set {
+                this["PrintVectorSplits"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string PrintVectorAligns {
+            get {
+                return ((string)(this["PrintVectorAligns"]));
+            }
+            set {
+                this["PrintVectorAligns"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string PrintFloatFormat {
+            get {
+                return ((string)(this["PrintFloatFormat"]));
+            }
+            set {
+                this["PrintFloatFormat"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string PrintInt32Format {
+            get {
+                return ((string)(this["PrintInt32Format"]));
+            }
+            set {
+                this["PrintInt32Format"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int PrintCultureInfo {
+            get {
+                return ((int)(this["PrintCultureInfo"]));
+            }
+            set {
+                this["PrintCultureInfo"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string PrintMatrixOpen {
+            get {
+                return ((string)(this["PrintMatrixOpen"]));
+            }
+            set {
+                this["PrintMatrixOpen"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string PrintMatrixClose {
+            get {
+                return ((string)(this["PrintMatrixClose"]));
+            }
+            set {
+                this["PrintMatrixClose"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("R")]
+        public string PrintMatrixAligns {
+            get {
+                return ((string)(this["PrintMatrixAligns"]));
+            }
+            set {
+                this["PrintMatrixAligns"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("dd MMMM yyyy HH:mm:ss")]
+        public string PrintDateFormat {
+            get {
+                return ((string)(this["PrintDateFormat"]));
+            }
+            set {
+                this["PrintDateFormat"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute(", ")]
+        public string PrintMatrixSplits {
+            get {
+                return ((string)(this["PrintMatrixSplits"]));
+            }
+            set {
+                this["PrintMatrixSplits"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("3")]
+        public int PrintRoundDigits {
+            get {
+                return ((int)(this["PrintRoundDigits"]));
+            }
+            set {
+                this["PrintRoundDigits"] = value;
+            }
+        }
     }
 }

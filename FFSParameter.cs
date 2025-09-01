@@ -35,6 +35,8 @@
 namespace FFS
 {
     using System;
+    using System.Diagnostics;
+    using System.Drawing;
 
     /// <summary>
     /// Represents the set of parameter values for the flexible flowshop scheduling algorithm.
@@ -111,8 +113,8 @@ namespace FFS
                 int[]
                     Mx = new int[source.K], My = source.M;
                 double[]
-                    tx = new double[M.Length], ty = source.t,
-                    sx = new double[t.Length], sy = source.s;
+                    tx = new double[Mx.Length], ty = source.t,
+                    sx = new double[tx.Length], sy = source.s;
                 for (var i = 0; i < Mx.Length; i++)
                 {
                     Mx[i] = My[i];
@@ -261,5 +263,78 @@ namespace FFS
         }
 
         object ICloneable.Clone() => this.Clone();
+
+        public void Random() => this.Random(-1);
+
+        public void Random(int K)
+        {
+            const Int32 MAX_ATTEMPT = 10000;
+            var rand = new Random(Guid.NewGuid().GetHashCode());
+            if (K <= 0)
+            {
+                K = rand.Next(2, 10);
+            }
+            var M = new int[K];
+            var t = new double[K];
+            var s = new double[K];
+            var attempt = 0;
+            while (true)
+            {
+                for (var i = 0; i < M.Length; i++)
+                {
+                    M[i] = rand.Next(2, 10);
+                    t[i] = Math.Round(NextValue(rand, 0.5, 3), 2, MidpointRounding.AwayFromZero);
+                    s[i] = Math.Round(NextValue(rand, 0.5, 4), 2, MidpointRounding.AwayFromZero);
+                }
+                double maxT = 0, maxS = 0;
+                for (var i = 0; i < K; i++)
+                {
+                    var next = t[i];
+                    if (maxT < next) maxT = next;
+                    next = s[i];
+                    if (maxS < next) maxS = next;
+                }
+                var n = rand.Next(10, 100);
+                var d = Math.Ceiling(n * maxT * maxS * rand.Next(15, 30));
+                if(FFSAlgorithm.Validate(n, d, K, M, t, s, out _, out _, out var B1, out _))
+                {
+                    var diff = (1 - (B1 / d)) * 100;
+                    var last_attempt = attempt;
+                    while (diff < 90 && d >= 1)
+                    {
+                        d -= 0.5;
+                        if (++attempt > MAX_ATTEMPT)
+                        {
+                            break;
+                        }
+                        if(!FFSAlgorithm.Validate(n, d, K, M, t, s, out _, out _, out B1, out _))
+                        {
+                            d++;
+                            break;
+                        }
+                        diff = (1 - (B1 / d)) * 100;
+                        if(diff >= 90)
+                        {
+                            this.n = n;
+                            this.d = d;
+                            this.K = K;
+                            this.M = M;
+                            this.t = t;
+                            this.s = s;
+                            return;
+                        }
+                    }
+                    attempt = last_attempt;
+                    
+                }
+            }
+            
+
+
+        }
+
+
+        private static double NextValue(Random rnd, double min, double max) 
+            => min + (rnd.NextDouble() * (max - min));
     }
 }

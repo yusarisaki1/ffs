@@ -31,10 +31,10 @@
 // FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR 
 // OTHER DEALINGS IN THE SOFTWARE.
 // ------------------------------------------------------------
-
 namespace FFS
 {
     using System;
+    using System.Text;
 
     /// <summary>
     /// Represents the summary of the flexible flowshop scheduling (FFS) based on specified parameters.
@@ -127,5 +127,38 @@ namespace FFS
         /// The total actual flow time (TFa) from all stages, which is the sum of all flow time (F) values.
         /// </summary>
         public double TFa;
+
+        /// <summary>
+        /// The left most begining time, extracted from <see cref="Bm"/> matrix.
+        /// </summary>
+        public double B1 => this.Bm is double[][] B && B.Length <= this.N && B[this.N - 1] is double[] array && array.Length != 0 ? array[0] : double.NaN;
+
+        /// <summary>
+        /// The percentage (%) of the timeline (from 0 to due date) that used by this schedule, 100% mean all timeline are used.<br/>
+        /// This property will be <see cref="double.NaN"/> if the <see cref="Params"/> is not defined, or if the <see cref="B1"/> is <see cref="double.NaN"/>.
+        /// </summary>
+        public double Uses
+        {
+            get
+            {
+                if (this.Params is not FFSParameter p) return double.NaN;
+                var d = p.d;
+                if (d <= 0) return double.NaN;
+                var B1 = this.B1;
+                if (double.IsNaN(B1)) return double.NaN;
+                return (1 - (B1 / d)) * 100;
+            }
+        }
+
+        /// <summary>
+        /// Prints the current <see cref="FFSSummary"/> information into a <see cref="String"/> object.
+        /// </summary>
+        /// <returns>A <see cref="String"/> that represents the current <see cref="FFSSummary"/> information.</returns>
+        public override string ToString()
+        {
+            var buffer = new StringBuilder();
+            Formatting.FormatUtils.FormatClass(this, buffer, true, Formatting.PrintFormat.Default, 4);
+            return buffer.ToString();
+        }
     }
 }
